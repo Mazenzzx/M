@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPORTS NUTRITION LAB</title>
+<meta name="claude:search" content="منصة تعليمية عربية للتغذية الرياضية: فصول دراسية وحاسبة BMI وقاعدة أطعمة ومخطط وجبات وطاقة أنشطة واختبارات.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">S</div><div><h1>SPORTS NUTRITION LAB</h1><p>منصة تعليمية وتطبيقية لطلاب كلية علوم الرياضة</p></div></div><span class="tag">BOOK-BASED LEARNING</span></header>
+<div class="layout">
+<aside class="side">
+<button class="navbtn active" data-page="home">⌂ الرئيسية</button>
+<button class="navbtn" data-page="learn">▤ مركز التعلم</button>
+<button class="navbtn" data-page="calculator">∑ الحاسبات</button>
+<button class="navbtn" data-page="planner">＋ مخطط الوجبات</button>
+<button class="navbtn" data-page="foods">▦ قاعدة الأطعمة</button>
+<button class="navbtn" data-page="activity">◷ طاقة الأنشطة</button>
+<button class="navbtn" data-page="quiz">✓ الاختبارات</button>
+<button class="navbtn" data-page="progress">▥ متابعة الطالب</button>
+</aside>
+<main class="main">
+<section id="home" class="page">
+<div class="hero"><span class="pill">STUDENT LEARNING PLATFORM</span><h2>افهم التغذية. طبّق المعرفة.</h2><p>مساحة تعليمية منظمة لدراسة التغذية الرياضية وربط المفاهيم بالتطبيق.</p><div class="actions"><button class="btn primary" onclick="showPage('learn')">ابدأ التعلم</button><button class="btn" onclick="showPage('quiz')">اختبر معلوماتك</button></div></div>
+<div class="grid">
+<div class="card"><div class="small">المحتوى الدراسي</div><div class="stat">04</div><h3>فصول الكتاب</h3><p class="muted">من مدخل علم التغذية إلى السمنة والنحافة.</p></div>
+<div class="card"><div class="small">أدوات تطبيقية</div><div class="stat">03</div><h3>حاسبات وتخطيط</h3><p class="muted">حاسبة BMI، مخطط وجبات، ومتابعة التقدم.</p></div>
+<div class="card"><h3>الفصول الدراسية</h3><p>01 — مدخل إلى علم التغذية</p><p>02 — المكونات الأساسية للغذاء</p><p>03 — السمنة</p><p>04 — النحافة</p></div>
+<div class="card"><h3>مقدم إلى</h3><p><b>الدكتور محمد حسين</b></p><h3>مقدم من</h3><p>الطالب: يسن طه عبدالسلام محمد</p><p>التخصص: ملاكمة</p><p>الرقم: 29</p></div>
+</div>
+<div class="notice">المنصة تعمل كملف مستقل على جهازك. لا يوجد تسجيل دخول أو مزامنة سحابية؛ الملاحظات والإنجازات تُحفظ محليًا على نفس المتصفح والجهاز.</div>
+</section>
+<section id="learn" class="page hidden">
+<h2>مركز التعلم <span class="pill">LEARNING CENTER</span></h2><p class="muted">اختر فصلًا لعرض محاوره ومواقع مذاكرتها في الكتاب. أرقام الصفحات هي أرقام الصفحات المطبوعة داخل المرجع.</p>
+<div class="grid">
+<div class="card"><h3>01 · مدخل إلى علم التغذية</h3><p class="muted">مفهوم التغذية، التمثيل الغذائي، البناء والهدم، الإنزيمات والوجبة المتكاملة.</p><button class="btn" onclick="openChapter(0)">فتح الفصل</button></div>
+<div class="card"><h3>02 · المكونات الأساسية للغذاء</h3><p class="muted">الكربوهيدرات، الدهون، البروتينات، الفيتامينات، المعادن والماء.</p><button class="btn" onclick="openChapter(1)">فتح الفصل</button></div>
+<div class="card"><h3>03 · السمنة</h3><p class="muted">المفهوم، الأسباب، الآثار، القياس والطرق العامة للتعامل معها.</p><button class="btn" onclick="openChapter(2)">فتح الفصل</button></div>
+<div class="card"><h3>04 · النحافة</h3><p class="muted">المفهوم، الأسباب، التدريب، تنظيم التغذية وتعديل السلوك.</p><button class="btn" onclick="openChapter(3)">فتح الفصل</button></div>
+</div><div id="chapterContent" class="lesson hidden"></div>
+</section>
+<section id="calculator" class="page hidden">
+<h2>حاسبة مؤشر كتلة الجسم <span class="pill">BMI</span></h2><p class="muted">أداة حسابية تعليمية؛ تفسير النتيجة والتصنيف المرجعي يحتاج مطابقة مع جدول الكتاب قبل اعتماده.</p>
+<div class="grid"><div class="card"><div class="field"><label>الوزن (كجم)</label><input id="weight" type="number" min="1" step=".1" placeholder="مثال: 70"></div><div class="field"><label>الطول (سم)</label><input id="height" type="number" min="1" step=".1" placeholder="مثال: 175"></div><button class="btn primary" onclick="calcBMI()">احسب BMI</button></div><div class="card"><div class="small">النتيجة</div><div class="stat" id="bmiResult">—</div><p id="bmiText" class="muted">أدخل الوزن والطول لعرض الناتج.</p><p class="small">BMI = الوزن بالكيلوجرام ÷ مربع الطول بالمتر.</p></div></div>
+<div class="notice">مؤشر كتلة الجسم مؤشر حسابي عام ولا يميز وحده بين كتلة الدهون والكتلة العضلية. لا تستخدم النتيجة وحدها لتقييم لاعب.</div>
+</section>
+<section id="planner" class="page hidden">
+<h2>مخطط الوجبات <span class="pill">MEAL PLANNER</span></h2><p class="muted">أضف أصنافًا وكميات لتكوين سجل وجبة. يمكنك الرجوع إلى قاعدة الأطعمة الموثقة من ملاحق الكتاب في تبويب «قاعدة الأطعمة».</p>
+<div class="grid"><div class="card"><div class="field"><label>اسم الوجبة</label><select id="mealName"><option>الإفطار</option><option>وجبة خفيفة</option><option>الغداء</option><option>وجبة العصر</option><option>العشاء</option></select></div><div class="field"><label>اسم الصنف</label><input id="foodName" placeholder="أدخل اسم الصنف"></div><div class="field"><label>الكمية بالجرام</label><input id="foodQty" type="number" min="1" placeholder="مثال: 150"></div><button class="btn primary" onclick="addMeal()">إضافة الصنف</button></div><div class="card"><h3>الأصناف المضافة</h3><div id="mealList" class="muted">لا توجد أصناف بعد.</div><div class="actions"><button class="btn" onclick="clearMeals()">مسح القائمة</button><button class="btn" onclick="exportMeals()">تصدير CSV</button></div></div></div>
+<div class="notice">اكتب اسم الصنف كما يظهر في قاعدة الأطعمة وبنفس التهجئة ليحسب الموقع السعرات والمغذيات لكمّيتك. الأصناف غير المطابقة تُسجل دون تقدير غذائي.</div>
+</section>
+<section id="foods" class="page hidden">
+<h2>قاعدة بيانات الأطعمة <span class="pill">FOOD DATABASE</span></h2>
+<p class="muted">القيم التالية من ملاحق الكتاب، لكل 100 جرام. ابحث باسم الصنف أو المجموعة. الشرطة تعني أن القيمة غير مذكورة في الجدول، وليست صفرًا.</p>
+<div class="field"><label>بحث عن صنف</label><input id="foodSearch" oninput="renderFoodDB()" placeholder="مثال: عدس، لبن، موز..."></div>
+<div class="small" id="foodCount"></div><div id="foodTable"></div>
+<div class="notice">المصدر: ملاحق الكتاب، الصفحات المطبوعة 119–124. القيم منقولة كما وردت بالجدول، وقد تختلف طريقة التقريب أو القياس في مصادر أخرى؛ لا تستبدل بها بيانات من خارج الكتاب.</div>
+</section>
+<section id="activity" class="page hidden">
+<h2>استهلاك الطاقة للأنشطة <span class="pill">ACTIVITY ENERGY</span></h2>
+<p class="muted">اختر نشاطًا وأدخل مدته بالساعات لحساب التقدير وفق جدول الكتاب.</p>
+<div class="grid"><div class="card"><div class="field"><label>النشاط</label><select id="activitySelect" onchange="calcActivity()"></select></div><div class="field"><label>المدة (ساعة)</label><input id="activityHours" type="number" min="0" step="0.25" value="1" oninput="calcActivity()"></div><div class="small" id="activitySource">المصدر: ص 125–126</div></div><div class="card"><div class="small">السعرات التقديرية</div><div class="stat" id="activityResult">—</div><p class="muted" id="activityExplain">السعرات في الساعة × عدد الساعات.</p></div></div>
+<div class="notice">هذا تقدير تعليمي من جدول الكتاب للسعرات الحرارية في الساعة، وليس قياسًا فرديًا مباشرًا لاستهلاك الطاقة.</div>
+<h3>جدول الأنشطة كما ورد بالكتاب</h3><div id="activityTable"></div>
+</section>
+<section id="quiz" class="page hidden">
+<h2>مركز الاختبارات <span class="pill">QUIZ CENTER</span></h2><p class="muted">اختبار شامل موزع على فصول الكتاب الأربعة. أجب عن الأسئلة ثم اضغط تصحيح الاختبار.</p><div id="quizArea"></div><div class="actions"><button class="btn primary" onclick="gradeQuiz()">تصحيح الاختبار</button><button class="btn" onclick="resetQuiz()">إعادة المحاولة</button></div><div id="quizScore" class="stat"></div><div id="quizFeedback"></div>
+</section>
+<section id="progress" class="page hidden">
+<h2>متابعة الطالب <span class="pill">MY PROGRESS</span></h2><div class="card"><h3>إنجاز الفصول</h3><div id="progressLabel" class="muted">0 من 4 فصول مكتملة</div><div class="progress"><span id="progressBar"></span></div><div id="chapterChecks"></div></div><div class="card" style="margin-top:13px"><h3>ملاحظاتي الدراسية</h3><textarea id="notes" rows="5" style="width:100%;background:#0c1728;color:var(--txt);border:1px solid #354a64;border-radius:10px;padding:12px" placeholder="اكتب ملاحظاتك هنا..."></textarea><button class="btn primary" onclick="saveNotes()">حفظ الملاحظات</button><span id="savedMsg" class="small"></span></div></section>
+</main></div><footer>SPORTS NUTRITION LAB · الإصدار الدراسي · المرجع العلمي الوحيد: كتاب التغذية للرياضيين المرفق</footer>
+</div>
+<script src="script.js"></script>
+</body></html>
